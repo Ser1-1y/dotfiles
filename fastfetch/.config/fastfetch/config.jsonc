@@ -1,7 +1,8 @@
 {
   "logo": {
-    "type": "builtin",
+    "type": "kitty-direct",
     "source": "~/.config/fastfetch/arch.png",
+    "width": 25,
     "padding": {
       "top": 1,
       "left": 2

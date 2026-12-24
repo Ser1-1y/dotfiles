@@ -1,0 +1,11 @@
+#!/bin/sh
+modprobe ec_sys write_support=0 2>/dev/null
+E=/sys/kernel/debug/ec/ec0/io
+while true; do
+  v=$(dd if=$E bs=1 skip=220 count=1 2>/dev/null | od -An -tu1 | tr -d ' ')
+  if [ "$v" = "1" ]; then s="PERF ON"; elif [ "$v" = "0" ]; then s="PERF OFF"; else s="PERF ?"; fi
+  if [ "$s" != "$(cat /run/honor-perf 2>/dev/null)" ]; then
+    echo "$s" > /run/honor-perf.tmp; chmod 644 /run/honor-perf.tmp; mv /run/honor-perf.tmp /run/honor-perf
+  fi
+  sleep 2
+done

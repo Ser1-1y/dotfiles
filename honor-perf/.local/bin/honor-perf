@@ -1,0 +1,3 @@
+#!/bin/sh
+# Prints the Honor Fn+P performance mode state written by honor-perf-monitor.service
+cat /run/honor-perf 2>/dev/null || echo "PERF ?"

@@ -1,0 +1,10 @@
+id         = "ser11y/honor-perf"
+name       = "Honor Performance Mode"
+version    = "1.0.0"
+plugin_api = 3
+author     = "ser11y"
+description = "Shows whether the Honor Fn+P performance mode is on (state file written by honor-perf-monitor.service)"
+
+[[widget]]
+id    = "perf"
+entry = "widget.luau"

@@ -36,6 +36,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -102,7 +103,7 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 hl.bind(mainMod .. " + SHIFT + S",  hl.dsp.exec_cmd("grimblast --freeze copy area && notify-send \"Скриншот\" \"Скриншот сохранён в буфер обмена.\""))
-hl.bind(mainMod .. " + SHIFT + P",  hl.dsp.exec_cmd("hyprpicker | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + P",  hl.dsp.exec_cmd("hyprpicker -a"))
 
 hl.bind(mainMod .. " + ALT + B",    hl.dsp.exec_cmd("sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"))
 

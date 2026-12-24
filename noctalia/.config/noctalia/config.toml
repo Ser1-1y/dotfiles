@@ -1,0 +1,330 @@
+[audio]
+colorize_icons = true
+sound_theme = "ocean"
+sound_volume = 0.0
+spectrum_frame_rate = 120
+
+[bar.default]
+background_opacity = 0.0
+capsule = true
+capsule_thickness = 0.7299999874085188
+center = []
+compositor_blur = false
+contact_shadow = true
+end = [ "notifications", "bluetooth", "keyboard_layout", "group:g2", "honor_perf", "temp", "battery", "group:g1" ]
+margin_edge = 4
+margin_ends = 0
+start = [ "workspaces", "tray" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "clock", "date" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "volume", "input_volume", "brightness" ]
+    opacity = 1.0
+    padding = 6.0
+
+[battery.device."/org/freedesktop/UPower/devices/mouse_hidpp_battery_0"]
+warning_threshold = 10
+
+[calendar]
+
+[control_center]
+hidden_tabs = [
+    "media",
+    "audio",
+    "monitor",
+    "system",
+    "power",
+    "network",
+    "bluetooth",
+    "weather",
+    "calendar",
+    "notifications",
+    "screen-time"
+]
+show_avatar_border = false
+show_shortcut_labels = false
+sidebar = "none"
+sidebar_section = "none"
+width = 600
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+[desktop_widgets]
+enabled = false
+
+[dock]
+background_opacity = 0.09999999776482582
+colorize_icons = true
+launcher_position = "start"
+show_dots = true
+
+[idle]
+pre_action_fade_seconds = 0
+
+[lockscreen]
+blur_intensity = 0.0
+enabled = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 633.0
+    cy = 384.0
+    output = "WAYLAND-1"
+    placement_height = 384.0
+    placement_width = 633.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1418.0
+    output = "eDP-1"
+    placement_height = 1600.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[notification]
+background_opacity = 0.8299999814480543
+colorize_icons = true
+history_retention_hours = 3
+layer = "overlay"
+
+[osd]
+background_opacity = 0.5699999872595072
+offset_y = 20
+
+    [osd.kinds]
+    media = false
+    media_volume = false
+
+[plugins]
+auto_update = "none"
+enabled = [ "ser11y/honor-perf" ]
+
+[shell]
+clipboard_enabled = false
+corner_radius_scale = 1.5000000223517418
+polkit_colorize_icons = true
+screen_time_colorize_icons = true
+settings_expand_all_groups = true
+show_close_buttons = false
+
+    [shell.launcher]
+    colorize_icons = true
+
+    [shell.panel]
+    clipboard_position = "auto"
+    launcher_position = "auto"
+    open_near_click_control_center = true
+    open_near_click_session = true
+    open_near_click_wallpaper = true
+    polkit_position = "auto"
+    session_placement = "floating"
+    session_position = "top_right"
+    transparency_mode = "glass"
+    wallpaper_show_names = false
+
+    [shell.screen_corners]
+    enabled = true
+    size = 24
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [shell.window_switcher]
+    colorize_icons = true
+
+[system.monitor]
+enabled = true
+
+[theme]
+community_palette = "Ayu Red"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+    [theme.templates]
+    community_ids = [ "opencode", "gimp", "obs", "bat" ]
+    enable_builtin_templates = false
+
+[wallpaper]
+directory = "/home/ser11y/.dotfiles/hypr/.config/hypr/"
+enabled = false
+
+    [wallpaper.default]
+    path = "/home/ser11y/.dotfiles/hypr/.config/hypr/macos-ventura-macos-13-macos-2022-stock-dark-mode-5k-retina-6016x6016-8133.jpg"
+
+    [wallpaper.last]
+    path = "/home/ser11y/.dotfiles/hypr/.config/hypr/macos-ventura-macos-13-macos-2022-stock-dark-mode-5k-retina-6016x6016-8133.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/ser11y/.dotfiles/hypr/.config/hypr/macos-ventura-macos-13-macos-2022-stock-dark-mode-5k-retina-6016x6016-8133.jpg"
+
+[weather]
+enabled = false
+
+[widget.active_window]
+colorize_icons = true
+icon_size = 16
+max_length = 800
+title_scroll = "on_hover"
+
+[widget.battery]
+display_mode = "graphic"
+hide_when_full = true
+show_label = false
+
+[widget.honor_perf]
+type = "ser11y/honor-perf:perf"
+
+    [widget.honor_perf.actions]
+    left = "exec sudo -n /usr/local/sbin/honor-perf-toggle"
+
+[widget.notifications.actions]
+right = "notification-clear-history"
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.temp]
+show_glyph = false
+
+[widget.tray]
+colorize_icons = true
+hidden = [ "gpu-screen-recorder-ui" ]
+
+[widget.workspaces]
+colorize_icons = true

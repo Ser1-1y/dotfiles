@@ -1,0 +1,13 @@
+#!/bin/sh
+# toggle (no arg) | on | off | status
+D=/sys/kernel/debug/huawei-wmi
+mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug
+[ -e $D/arg ] || { echo "huawei-wmi debugfs missing"; exit 1; }
+get() { echo 0x0e04 > $D/arg; cat $D/call | sed -n 's/.*},{0x00,0x0\([01]\).*/\1/p'; }
+cur=$(get)
+case "$1" in on) new=1;; off) new=0;; status) echo "$cur"; exit 0;; *) [ "$cur" = "1" ] && new=0 || new=1;; esac
+if [ "$new" = "1" ]; then echo 0x10f04 > $D/arg; else echo 0x0f04 > $D/arg; fi
+cat $D/call >/dev/null
+now=$(get); [ "$now" = "1" ] && s="PERF ON" || s="PERF OFF"
+echo "$s" > /run/honor-perf; chmod 644 /run/honor-perf
+echo "$s"

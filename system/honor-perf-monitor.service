@@ -1,0 +1,7 @@
+[Unit]
+Description=Honor Fn+P performance mode monitor (read-only EC 0xDC)
+[Service]
+ExecStart=/usr/local/sbin/honor-perf-monitor
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

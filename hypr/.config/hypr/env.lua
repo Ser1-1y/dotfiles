@@ -11,10 +11,12 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_QPA_PLATFORM",      "wayland")
-hl.env("GTK_THEME",            "Breeze-Dark")
 
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("XDG_MENU_PREFIX",              "arch-")
+
+hl.env("EDITOR", "micro")
+hl.env("VISUAL", "micro")
 
 hl.env("LC_TIME", "C.UTF-8")
 --##########
@@ -47,7 +49,7 @@ if xdg then
 
     hl.env("GRADLE_USER_HOME", data   .. "/gradle")
     hl.env("WINEPREFIX",       data   .. "/wine")
-    hl.env("GTK2_RC_FILES",    config .. "/gtk-2.0/gtkrc")
+    hl.env("WGETRC",           config .. "/wgetrc")
 
     local tools = data .. "/dotnet-cli/.dotnet/tools"
     local path  = os.getenv("PATH") or ""
