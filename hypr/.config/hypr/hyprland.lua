@@ -53,15 +53,6 @@ hl.window_rule({
     suppress_event = "maximize",
 })
 
-hl.window_rule({
-    name = "kompas-workspace-5",
-    match = {
-        class = "^KOMPAS$",
-    },
-    workspace = "5 silent",
-    no_initial_focus = true,
-})
-
 hl.layer_rule({
     name = "screenshot-no-anim",
     match = { namespace = "^(hyprpicker|selection)$" },
