@@ -53,6 +53,15 @@ hl.window_rule({
     suppress_event = "maximize",
 })
 
+hl.window_rule({
+    name = "kompas-workspace-5",
+    match = {
+        class = "^KOMPAS$",
+    },
+    workspace = "5 silent",
+    no_initial_focus = true,
+})
+
 hl.layer_rule({
     name = "screenshot-no-anim",
     match = { namespace = "^(hyprpicker|selection)$" },
@@ -128,25 +137,28 @@ hl.config({
         },
         resize_on_border = true,
         allow_tearing = false,
-        layout = "dwindle",
     },
     decoration = {
         rounding = 10,
         rounding_power = 2,
-        active_opacity = 1.0,
         inactive_opacity = 0.92,
-        shadow = {
-            enabled = true,
-            range = 4,
-            render_power = 3,
-            color = "rgba(1a1a1aee)",
-        },
         blur = {
             enabled = true,
             size = 3,
             passes = 1,
             vibrancy = 0.1696,
         },
+        shadow = {
+            enabled = true,
+            range = 4,
+            render_power = 3,
+            color = "rgba(1a1a1aee)",
+        },
+       	wobble = {
+       		enabled = true,
+       		damping = 15,
+       		intensity = 0.2,
+       	},
     },
     animations = {
         enabled = true,
@@ -158,8 +170,8 @@ hl.config({
         new_status = "master",
     },
     misc = {
-        force_default_wallpaper = -1,
-        disable_hyprland_logo = false,
+        force_default_wallpaper = 0,
+        disable_hyprland_logo = true,
     },
     xwayland = {
         force_zero_scaling = true,

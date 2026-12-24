@@ -27,7 +27,6 @@ hl.gesture({
 })
 
 local mainMod = "SUPER"
-local modes = {"power-saver", "balanced", "performance"}
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
@@ -79,8 +78,8 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize())
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 
-hl.bind("XF86AudioMute",    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("sh -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then brightnessctl -d platform::micmute set 1; else brightnessctl -d platform::micmute set 0; fi'"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute",    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("sh -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then brightnessctl -d platform::micmute set 1; else brightnessctl -d platform::micmute set 0; fi'"), { locked = true })
 
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
@@ -110,19 +109,8 @@ hl.bind(mainMod .. " + ALT + B",    hl.dsp.exec_cmd("sh -c 'bluetoothctl show | 
 hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd("kitty -e btop"))
 
 
-local current_mode_index = 1
-hl.bind(mainMod .. " + B", function()
-    current_mode_index = current_mode_index + 1
-    if current_mode_index > #modes then
-        current_mode_index = 1
-    end
-
-    local next_mode = modes[current_mode_index]
-
-    hl.dispatch(
-        hl.dsp.exec_cmd("powerprofilesctl set " .. next_mode)
-    )
-end, { repeating = true })
+-- Next power mode after the current one
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd([[sh -c 'case "$(powerprofilesctl get)" in power-saver) n=balanced ;; balanced) n=performance ;; *) n=power-saver ;; esac; powerprofilesctl set "$n"']]))
 
 
 
@@ -134,14 +122,9 @@ end)
 hl.config({
     input = {
         kb_layout = "us,ru",
-        kb_variant = "",
-        kb_model = "",
         kb_options = "grp:alt_shift_toggle",
-        kb_rules = "",
-        follow_mouse = 1,
         sensitivity = 0,
         touchpad = {
-            natural_scroll = false,
             disable_while_typing = false,
         },
     },

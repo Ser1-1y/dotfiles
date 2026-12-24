@@ -1,3 +1,3 @@
-function grep --wraps=rg --description 'alias grep=rg'
-    rg $argv
+function grep --wraps=grep --description 'ugrep with grep syntax'
+    ugrep -G --hidden --color=auto $argv
 end
